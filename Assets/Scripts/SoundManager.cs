@@ -15,16 +15,18 @@ public class SoundManager : Singleton<SoundManager>
     }
     public void PlayMusic(AudioClipName clip)
     {
+        if (clip == AudioClipName.None) return;
         MusicSource.clip = _audioClips[(int)clip];
         MusicSource.Play();
     }
     public void PlaySfx(AudioClipName clip)
     {
-        SfxSource.PlayOneShot(_audioClips[(int)clip]);
+        if (clip != AudioClipName.None)
+            SfxSource.PlayOneShot(_audioClips[(int)clip]);
     }
 
 }
 public enum AudioClipName
 {
-
+    None,
 }

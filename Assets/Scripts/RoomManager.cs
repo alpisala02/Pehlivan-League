@@ -1,16 +1,26 @@
+using NUnit.Framework;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class RoomManager : Singleton<RoomManager>
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public List<Button> RoomButtons;
+    public List<GameObject> Rooms;
 
-    // Update is called once per frame
-    void Update()
+    public void ChangeRoom (int i)
     {
-        
+        var button = RoomButtons[i];
+        SetAllButtonsInteractable();
+        button.interactable = false;
+        Rooms.ForEach(x => x.SetActive(false));
+        Rooms[i].SetActive(true);
+    }
+    public void SetAllButtonsInteractable()
+    {
+        foreach (Button button in RoomButtons)
+        {
+            button.interactable = true;
+        }
     }
 }
