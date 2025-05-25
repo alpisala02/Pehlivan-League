@@ -8,14 +8,12 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] Slider sfxSlider;
     public void Play()
     {
-        SceneManager.LoadScene("SampleScene");
+        SceneManager.LoadScene("IntroScene");
     }
     public void QuitGame()
     {
         Application.Quit();
     }
-
-
     public void SetAudioVolumes()
     {
         SoundManager.Instance.MusicSource.volume = musicSlider.value;

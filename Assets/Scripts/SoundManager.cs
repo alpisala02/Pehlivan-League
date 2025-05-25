@@ -16,7 +16,8 @@ public class SoundManager : Singleton<SoundManager>
     public void PlayMusic(AudioClipName clip)
     {
         if (clip == AudioClipName.None) return;
-        MusicSource.clip = _audioClips[(int)clip];
+        Debug.Log((int)clip);
+        MusicSource.clip = _audioClips[(int)clip-1];
         MusicSource.Play();
     }
     public void PlaySfx(AudioClipName clip)
@@ -28,5 +29,12 @@ public class SoundManager : Singleton<SoundManager>
 }
 public enum AudioClipName
 {
-    None,
+    None=0,
+    MainMenu=1,
+    Tent,
+    Mountain,
+    Forest,
+    Map,
+    Turkey,
+    Japan
 }

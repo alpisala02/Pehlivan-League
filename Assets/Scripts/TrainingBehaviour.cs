@@ -23,7 +23,7 @@ public class TrainingBehaviour : MonoBehaviour
 
     [NonSerialized] public UnityEvent OnAnimationIsOver = new();
 
-    [SerializeField] private AudioClipName audioClip;
+    [SerializeField] private AudioClipName trainingMusic;
     [SerializeField] private ParticleSystem particleSystemPrefab;
     [SerializeField] private Vector3 particleSystemSpawnLocation;
     void Start()
@@ -31,6 +31,10 @@ public class TrainingBehaviour : MonoBehaviour
         img = GetComponent<Image>();
         spriteIndex = 0;
         maxSpriteIndex = Sprites.Count - 1;
+    }
+    private void OnEnable()
+    {
+        SoundManager.Instance.PlayMusic(trainingMusic);
     }
     void Update()
     {
@@ -53,6 +57,7 @@ public class TrainingBehaviour : MonoBehaviour
             {
                 intervalRate = 0;
                 spriteIndex = 0;
+                img.sprite = Sprites[spriteIndex];
                 OnAnimOver();
             }
             else 
@@ -71,17 +76,15 @@ public class TrainingBehaviour : MonoBehaviour
             spriteIndex = (maxSpriteIndex / 2);
             img.sprite = Sprites[spriteIndex];
         }
-        Debug.Log(spriteIndex);
         rate = 0;
         OnAnimOver();
     }
     private void OnAnimOver()
     {
-        var particle = Instantiate(particleSystemPrefab,transform);
+        var particle = Instantiate(particleSystemPrefab, transform);
         particle.GetComponent<RectTransform>().anchoredPosition = particleSystemSpawnLocation;
         particleSystemPrefab.Play();
         StatManager.Instance.IncreaseStat(StatType, StatIncreasePerTick);
-        SoundManager.Instance.PlaySfx(audioClip);
     }
 }
 public enum Stat_Type

@@ -15,5 +15,7 @@ MonoBehaviour:
   Name: Vahit
   Stamina: 50
   Power: 10
-  Agility: 10
-  PortraitSprite: {fileID: 0}
+  Agility: 30
+  PortraitSprite: {fileID: 21300000, guid: 2d87e402534ff2c4fb5908c74005971a, type: 3}
+  FightAreaSprite: {fileID: 21300000, guid: b0f1fa0345febb54c8197f17351012ba, type: 3}
+  FightAudioClipName: 6
