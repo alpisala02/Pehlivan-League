@@ -10,8 +10,8 @@ public class SoundManager : Singleton<SoundManager>
     }
     private void Start()
     {
-        MusicSource.volume = 0.5f;
-        SfxSource.volume = 0.4f;
+        MusicSource.volume = 0.3f;
+        SfxSource.volume = 0.5f;
     }
     public void PlayMusic(AudioClipName clip)
     {
