@@ -81,10 +81,18 @@ public class TrainingBehaviour : MonoBehaviour
     }
     private void OnAnimOver()
     {
-        var particle = Instantiate(particleSystemPrefab, transform);
-        particle.GetComponent<RectTransform>().anchoredPosition = particleSystemSpawnLocation;
-        particleSystemPrefab.Play();
+        if (particleSystemPrefab != null)
+        {
+            var particle = Instantiate(particleSystemPrefab, transform);
+            var particleTransform = particle.GetComponent<RectTransform>();
+            if (particleTransform != null)
+                particleTransform.anchoredPosition = particleSystemSpawnLocation;
+
+            particle.Play();
+        }
+
         StatManager.Instance.IncreaseStat(StatType, StatIncreasePerTick);
+        OnAnimationIsOver.Invoke();
     }
 }
 public enum Stat_Type

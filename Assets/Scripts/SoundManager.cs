@@ -15,15 +15,29 @@ public class SoundManager : Singleton<SoundManager>
     }
     public void PlayMusic(AudioClipName clip)
     {
-        if (clip == AudioClipName.None) return;
-        Debug.Log((int)clip);
-        MusicSource.clip = _audioClips[(int)clip-1];
-        MusicSource.Play();
+        if (MusicSource != null && TryGetClip(clip, out var audioClip))
+        {
+            MusicSource.clip = audioClip;
+            MusicSource.Play();
+        }
     }
     public void PlaySfx(AudioClipName clip)
     {
-        if (clip != AudioClipName.None)
-            SfxSource.PlayOneShot(_audioClips[(int)clip]);
+        if (SfxSource != null && TryGetClip(clip, out var audioClip))
+            SfxSource.PlayOneShot(audioClip);
+    }
+
+    private bool TryGetClip(AudioClipName clip, out AudioClip audioClip)
+    {
+        var index = (int)clip - 1;
+        if (clip == AudioClipName.None || _audioClips == null || index < 0 || index >= _audioClips.Length)
+        {
+            audioClip = null;
+            return false;
+        }
+
+        audioClip = _audioClips[index];
+        return audioClip != null;
     }
 
 }
