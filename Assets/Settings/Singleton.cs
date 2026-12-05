@@ -58,18 +58,9 @@ public class Singleton<T> : MonoBehaviour where T : MonoBehaviour
         }
     }
 
-    private static bool IsDontDestroyOnLoad()
+    private bool IsDontDestroyOnLoad()
     {
-        if (_instance == null)
-        {
-            return false;
-        }
-        // Object exists independent of Scene lifecycle, assume that means it has DontDestroyOnLoad set
-        if ((_instance.gameObject.hideFlags & HideFlags.DontSave) == HideFlags.DontSave)
-        {
-            return true;
-        }
-        return false;
+        return gameObject.scene.name == "DontDestroyOnLoad";
     }
 
     private static bool applicationIsQuitting = false;

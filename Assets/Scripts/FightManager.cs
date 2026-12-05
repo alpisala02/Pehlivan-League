@@ -31,8 +31,18 @@ public class FightManager : Singleton<FightManager>
     [SerializeField] private Sprite sumoIdleSprite;
     public void GoToNextFight()
     {
-        var enemy = GameManager.Instance.Enemies[GameManager.Instance.enemyIndex];
-        GameManager.Instance.enemyIndex++;
+        var gameManager = GameManager.Instance;
+        if (gameManager == null || gameManager.Enemies == null)
+            return;
+
+        if (gameManager.enemyIndex < 0 || gameManager.enemyIndex >= gameManager.Enemies.Count)
+        {
+            gameManager.EndGame();
+            return;
+        }
+
+        var enemy = gameManager.Enemies[gameManager.enemyIndex];
+        gameManager.enemyIndex++;
         FightManager.Instance.InitializeFight(enemy);
     }
     private void Update()
@@ -89,6 +99,7 @@ public class FightManager : Singleton<FightManager>
         if ((GameManager.Instance.Enemies.Count - 1) < GameManager.Instance.enemyIndex) 
         {
             GameManager.Instance.EndGame();
+            return;
         }
 
         RoomManager.Instance.ChangeRoom(0);
@@ -112,9 +123,9 @@ public class FightManager : Singleton<FightManager>
 
         EnemyNameText.text = enemy.Name;
         EnemyHpSlider.maxValue = enemy.Stamina;
-        EnemyHpSlider.value = HpSlider.maxValue;
+        EnemyHpSlider.value = EnemyHpSlider.maxValue;
         EnemyEnergySlider.maxValue = 120 - enemy.Agility;
-        EnemyEnergySlider.value = EnergySlider.maxValue;
+        EnemyEnergySlider.value = EnemyEnergySlider.maxValue;
         enemyDamage = enemy.Power;
 
         fightAreaImage.sprite = enemy.FightAreaSprite;

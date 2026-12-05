@@ -14,6 +14,9 @@ public class QteBehaviour : MonoBehaviour
     private bool isQTEEnabled;
     public void EnableQTE(float sliderMaxValue, float tickDecreaseValue)
     {
+        if (QteObject == null || QteSlider == null || sliderMaxValue <= 0f)
+            return;
+
         QteObject.SetActive(true);
         QteSlider.maxValue = sliderMaxValue;
         QteSlider.value = sliderMaxValue / 2;
@@ -22,25 +25,34 @@ public class QteBehaviour : MonoBehaviour
     }
     public void QteButtonClick()
     {
-        QteSlider.value += (100 / StatManager.Instance.Power);
+        if (!isQTEEnabled || QteSlider == null)
+            return;
+
+        var statManager = StatManager.Instance;
+        if (statManager == null || statManager.Power <= 0f)
+            return;
+
+        QteSlider.value += 100f / statManager.Power;
     }
     private void Update()
     {
-        if (!isQTEEnabled) return;
+        if (!isQTEEnabled || QteSlider == null) return;
 
-        if (QteSlider.value == QteSlider.maxValue)
+        if (QteSlider.value >= QteSlider.maxValue)
         {
             isQTEEnabled = false;
             QteObject.SetActive(false);
             FightManager.Instance.PlayAnimation(GameManager.Instance.enemyIndex.ToString() + "Success");
+            return;
         }
-        if (QteSlider.value <= 0)
+
+        QteSlider.value = Mathf.Max(0f, QteSlider.value - passiveDecreaseRate * Time.deltaTime);
+        if (QteSlider.value <= 0f)
         {
             isQTEEnabled = false;
             QteObject.SetActive(false);
             FightManager.Instance.PlayAnimation(GameManager.Instance.enemyIndex.ToString() + "Idle");
             FightManager.Instance.isFightOngoing = true;
         }
-        QteSlider.value -= passiveDecreaseRate * Time.deltaTime;
     }   
 }

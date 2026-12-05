@@ -27,15 +27,15 @@ public class StatManager : Singleton<StatManager>
     }
     private void Update()
     {
-        if (staminaCheat.WasPressedThisFrame())
+        if (staminaCheat != null && staminaCheat.WasPressedThisFrame())
         {
             IncreaseStat(Stat_Type.Stamina,10);
         }
-        if (powerCheat.WasPressedThisFrame())
+        if (powerCheat != null && powerCheat.WasPressedThisFrame())
         {
             IncreaseStat(Stat_Type.Power, 10);
         }
-        if (agilityCheat.WasPressedThisFrame())
+        if (agilityCheat != null && agilityCheat.WasPressedThisFrame())
         {
             IncreaseStat(Stat_Type.Agility, 10);
         }
